@@ -47,6 +47,6 @@ User-facing messages are rendered with `textContent`, not `innerHTML`, so untrus
 
 The server never trusts client-side checks. It validates email and password on receipt, normalizes the email, and verifies the provided password against a stored salted hash using `crypto.timingSafeEqual`. Failed logins return a generic error message, which reduces account-enumeration leakage.
 
-## 100-Word Implementation Summary
+## Implementation Summary
 
 I implemented a Juice Shop inspired login form using HTML, CSS, JavaScript, and a simple Node.js server. The page includes email and password input fields, client-side validation to prevent empty fields, and checks that the email contains `@` while the password is at least eight characters long. For part two, I added server-side validation so the backend also verifies the submitted values before processing login. The interface also includes a public GitHub repository link for assessment. I styled the page to resemble Juice Shop and documented the setup, features, validation flow, and file structure clearly in the README for users everywhere.
