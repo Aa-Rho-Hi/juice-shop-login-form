@@ -422,19 +422,6 @@ input:focus {
   text-align: center;
 }
 
-.repo-link {
-  margin: 18px 0 0;
-  color: #d7d7d7;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.repo-link a {
-  color: #dcefff;
-  word-break: break-word;
-}
-
 .cookie-banner {
   position: fixed;
   right: 24px;
