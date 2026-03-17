@@ -1,0 +1,10 @@
+[
+  {
+    "id": "e84037d9-c40a-472f-8e28-f97529071b45",
+    "fullName": "Test User",
+    "email": "student@example.com",
+    "passwordHash": "33ca95252d971b3b69ca8f3423453ae71cf9c566e2be11ab98218fdd9985707b8bbae3e1223e0cd8ff9764f93c2534d37b13d7a2cee0f909deb757a73b8551a4",
+    "passwordSalt": "7f1b2c12543eb7e65dd6839af660bd28",
+    "createdAt": "2026-03-17T23:15:55.818Z"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "juice-shop-login-form",
+  "version": "1.0.0",
+  "description": "Basic Juice Shop inspired login form with client-side and server-side validation.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
