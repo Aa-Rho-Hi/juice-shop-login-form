@@ -2,10 +2,11 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { DatabaseSync } = require("node:sqlite");
 
 const PORT = 3000;
 const DATA_DIR = path.join(__dirname, "data");
-const USERS_FILE = path.join(DATA_DIR, "users.json");
+const DB_FILE = path.join(DATA_DIR, "juice-shop.db");
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -13,21 +14,47 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8"
 };
 
-ensureStorage();
+const db = initializeDatabase();
 
-function ensureStorage() {
+function initializeDatabase() {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
 
-  if (!fs.existsSync(USERS_FILE)) {
-    fs.writeFileSync(USERS_FILE, "[]", "utf8");
-  }
-}
+  const database = new DatabaseSync(DB_FILE);
+  database.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      full_name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      password_salt TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )
+  `);
 
-function readUsers() {
-  const raw = fs.readFileSync(USERS_FILE, "utf8");
-  return JSON.parse(raw);
+  const existingUser = database
+    .prepare("SELECT id FROM users WHERE email = ?")
+    .get("student@example.com");
+
+  if (!existingUser) {
+    const salt = crypto.randomBytes(16).toString("hex");
+    const passwordHash = hashPassword("SecurePass1", salt).toString("hex");
+
+    database.prepare(`
+      INSERT INTO users (id, full_name, email, password_hash, password_salt, created_at)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      crypto.randomUUID(),
+      "Test User",
+      "student@example.com",
+      passwordHash,
+      salt,
+      new Date().toISOString()
+    );
+  }
+
+  return database;
 }
 
 function sendFile(response, filePath) {
@@ -148,16 +175,20 @@ const server = http.createServer((request, response) => {
       }
 
       const normalizedEmail = normalizeEmail(email);
-      const users = readUsers();
-      const user = users.find(entry => entry.email === normalizedEmail);
+      // Parameterized query prevents SQL injection by binding the email value safely.
+      const user = db.prepare(`
+        SELECT id, full_name, email, password_hash, password_salt
+        FROM users
+        WHERE email = ?
+      `).get(normalizedEmail);
 
-      if (!user || !timingSafeMatch(user.passwordHash, password, user.passwordSalt)) {
+      if (!user || !timingSafeMatch(user.password_hash, password, user.password_salt)) {
         sendJson(response, 401, { message: "Invalid email or password." });
         return;
       }
 
       sendJson(response, 200, {
-        message: `Login successful. Welcome back, ${user.fullName}.`
+        message: `Login successful. Welcome back, ${user.full_name}.`
       });
     });
 
