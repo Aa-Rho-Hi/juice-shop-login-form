@@ -27,11 +27,11 @@ This project is a secure login form inspired by OWASP Juice Shop. It keeps the f
 2. Run `npm start`.
 3. Open `http://localhost:3000` in a browser.
 
-## GitHub Link
+## Repository
 
-Add your public repository URL in the page and keep it visible for assessment:
+GitHub repository:
 
-`https://github.com/your-username/juice-shop-login-form`
+`https://github.com/Aa-Rho-Hi/juice-shop-login-form`
 
 ## Security Design
 
@@ -49,4 +49,4 @@ The server never trusts client-side checks. It validates email and password on r
 
 ## Implementation Summary
 
-I implemented a Juice Shop inspired login form using HTML, CSS, JavaScript, and a simple Node.js server. The page includes email and password input fields, client-side validation to prevent empty fields, and checks that the email contains `@` while the password is at least eight characters long. For part two, I added server-side validation so the backend also verifies the submitted values before processing login. The interface also includes a public GitHub repository link for assessment. I styled the page to resemble Juice Shop and documented the setup, features, validation flow, and file structure clearly in the README for users everywhere.
+I implemented a Juice Shop inspired login form using HTML, CSS, JavaScript, and a simple Node.js server. The page includes email and password input fields, client-side validation to prevent empty fields, and checks that the email contains `@` while the password is at least eight characters long. For part two, I added server-side validation so the backend also verifies the submitted values before processing login. I styled the page to resemble Juice Shop and documented the setup, features, validation flow, file structure, and GitHub repository details clearly in the README for users everywhere online who review the assignment submission materials carefully.
