@@ -23,6 +23,10 @@ function sanitizeSearchQuery(query) {
   return query.replace(/[<>"'`]/g, "").slice(0, 80);
 }
 
+function containsBlockedSearchPattern(query) {
+  return /<[^>]*>|javascript:|onerror\s*=|onload\s*=|script/iu.test(query);
+}
+
 function validateClientSide(email, password) {
   if (!email.trim() || !password.trim()) {
     return "Email and password are required.";
@@ -79,6 +83,11 @@ function submitSearch(event) {
 
   if (!query) {
     setSearchMessage("Enter a search term first.", "error");
+    return;
+  }
+
+  if (containsBlockedSearchPattern(query)) {
+    setSearchMessage("Search contains blocked input.", "error");
     return;
   }
 
